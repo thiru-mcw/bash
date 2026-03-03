@@ -130,7 +130,7 @@ else
 	MALLOC_LIB=
 	MALLOC_LIBRARY=
 	MALLOC_LDFLAGS=
-	MALLOC_DEP=	
+	MALLOC_DEP=
 fi
 
 if test "$opt_afs" = yes; then
@@ -468,30 +468,30 @@ dnl Set SIGNAMES_H based on whether or not we're cross-compiling.
 
 CROSS_COMPILE=
 if test "x$cross_compiling" = "xyes"; then
-#    case "${host}" in
-#    *-cygwin*)
-#	cross_cache=${srcdir}/cross-build/cygwin32.cache
-#	;;
-#    *-msys*)
-#	cross_cache=${srcdir}/cross-build/msys32.cache
-#	;;
-#    *-mingw*)
-#	cross_cache=${srcdir}/cross-build/cygwin32.cache
-#	;;
-#    i[[3456]]86-*-beos*)
-#	cross_cache=${srcdir}/cross-build/x86-beos.cache
-#	;;
-#   *-qnx*)
-#	cross_cache=${srcdir}/cross-build/qnx.cache
-#	;;
-#    *)	echo "configure: cross-compiling for $host is not supported" >&2
-#	;;
-#    esac
-#    if test -n "${cross_cache}" && test -r "${cross_cache}"; then
-#	echo "loading cross-build cache file ${cross_cache}"
-#	. ${cross_cache}
-#    fi
-#    unset cross_cache
+    case "${host}" in
+    *-cygwin*)
+	cross_cache=${srcdir}/cross-build/cygwin32.cache
+	;;
+    *-msys*)
+	cross_cache=${srcdir}/cross-build/msys32.cache
+	;;
+    *-mingw*)
+	cross_cache=${srcdir}/cross-build/cygwin32.cache
+	;;
+    i[[3456]]86-*-beos*)
+	cross_cache=${srcdir}/cross-build/x86-beos.cache
+	;;
+   *-qnx*)
+	cross_cache=${srcdir}/cross-build/qnx.cache
+	;;
+    *)	echo "configure: cross-compiling for $host is not supported" >&2
+	;;
+    esac
+    if false && test -n "${cross_cache}" && test -r "${cross_cache}"; then
+	echo "loading cross-build cache file ${cross_cache}"
+	. ${cross_cache}
+    fi
+    unset cross_cache
     SIGNAMES_O='signames.o'
     CROSS_COMPILE='-DCROSS_COMPILING'
     AC_SUBST(CROSS_COMPILE)
@@ -524,7 +524,7 @@ if test "$opt_static_link" = yes; then
 	prefer_shared=no
 	# if we're using gcc, add `-static' to LDFLAGS, except on Solaris >= 2
 	if test "$GCC" = "yes"; then
-		STATIC_LD="-static" 
+		STATIC_LD="-static"
 		case "$host_os" in
 		solaris2*)	;;
 		linux*)		test "$opt_profiling" = "no" && LDFLAGS="$LDFLAGS -static" ;;
@@ -589,7 +589,7 @@ then
 
 	case "$ac_cv_rl_version" in
 	8*|9*)	;;
-	*)	opt_with_installed_readline=no 
+	*)	opt_with_installed_readline=no
 		AC_MSG_WARN([installed readline library is too old to be linked with bash])
 		AC_MSG_WARN([using private bash version])
 		;;
